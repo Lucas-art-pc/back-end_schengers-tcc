@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\Course;
-use App\Models\RelStudentCourse;
 use App\Models\User;
 use Illuminate\Http\Request;
 
@@ -24,7 +23,6 @@ class ProcessStudentController extends Controller
     {
 
         $student = $request->user();
-
 
         $course = Course::where('public_id_course', $publicIdCourse)->first();
 

@@ -46,37 +46,24 @@ class AnswerActivityController extends Controller
     }
 
 
-    public function dashboard(string $public_id)
+    public function dashboard()
     {
-        $authUser = auth()->user();
-
-        $user = User::where('public_id_user', $public_id)->first();
-
-        if (!$user) {
-            return response()->json([
-                'message' => 'Aluno não encontrado'
-            ], 404);
-        }
-
-        if ($user->id !== $authUser->id) {
-            return response()->json([
-                'message' => 'Acesso não autorizado'
-            ], 403);
-        }
+        $user = auth()->user();
 
         $dashboard = VwDashboardAnswer::where(
-            'fk_id_student', $authUser->id
+            'fk_id_student',
+            $user->id
         )->get();
 
         return response()->json([
             'user' => [
-                'name' => $user->name
+                'name' => $user->name,
+                'email'=> $user->email
             ],
             'performance' => $dashboard
-        ]);
-
-
+        ], 200);
     }
+
 
 
 

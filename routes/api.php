@@ -74,7 +74,7 @@ Route::middleware(['auth:sanctum'])->group(function () {
         Route::prefix('student')->group(function () {
             Route::post('/{public_id_course}/enrollCourse', [ProcessStudentController::class, 'relStudentCourse']);
             Route::post('/answerActivity', [AnswerActivityController::class, 'store']);
-            Route::get('/{public_id_student}', [AnswerActivityController::class, 'dashboard']);
+            Route::get('/dashboard', [AnswerActivityController::class, 'dashboard']);
         });
 
         /*
