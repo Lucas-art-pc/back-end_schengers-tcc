@@ -26,8 +26,8 @@ class RegisteredUserController extends Controller
             'dateBirth_std' => ['required', 'date'],
             'telephone_std' => ['required', 'unique:users,telephone_std'],
             'formation_std' => ['required'],
-            'plan_std' => ['required'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            'fk_id_plan' => ['required'],
         ], [
             'email.unique' => 'Este email já está cadastrado.',
             'telephone_std.unique' => 'Este número de telefone já está em uso.',
@@ -39,8 +39,8 @@ class RegisteredUserController extends Controller
             'dateBirth_std' => $request->dateBirth_std,
             'telephone_std' => $request->telephone_std,
             'formation_std' => $request->formation_std,
-            'plan_std' => $request->plan_std,
             'password' => Hash::make($request->string('password')),
+            'fk_id_plan' => $request->fk_id_plan
         ]);
 
         return response()->json(['message' => 'Registered'], 201);

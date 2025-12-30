@@ -61,7 +61,7 @@ class VacancyController extends Controller
         });
 
         return response()->json([
-            'vaga' => $vacancies
+            'vacancies' => $vacancies
         ], 200);
     }
 
